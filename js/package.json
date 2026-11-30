@@ -3,7 +3,7 @@
   "name": "@walsgit/flarum-discussion-cards",
   "dependencies": {
     "@flarum/prettier-config": "^1.0.0",
-    "flarum-webpack-config": "^3.0.0",
+    "flarum-webpack-config": "^3.1.1",
     "prettier": "^2.5.1",
     "webpack": "^5.65.0",
     "webpack-cli": "^4.9.1"
