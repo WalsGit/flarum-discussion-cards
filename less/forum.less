@@ -1,3 +1,10 @@
+// Gradients and transforms have no logical equivalent: directions used on right-to-left languages
+[dir=rtl] .DiscussionList {
+  --dc-to-end: to left;
+  --dc-to-start: to right;
+  --dc-scroll-to: 100%;
+}
+
 .dc-item {
   display: block;
   margin-bottom: 1.5rem;
@@ -46,10 +53,9 @@
     color: #fff;
 
     &.dc-image-label--replies {
-      padding-right: 36px;
-      padding-left: 18px;
-      left: 0;
-      background: linear-gradient(to right, rgba(0, 0, 0, 0.7) 0%, rgba(255, 255, 255, 0) 100%);
+      padding-inline: 18px 36px;
+      inset-inline-start: 0;
+      background: linear-gradient(var(--dc-to-end, to right), rgba(0, 0, 0, 0.7) 0%, rgba(255, 255, 255, 0) 100%);
 
       @media @phone {
         display: none;
@@ -57,15 +63,14 @@
     }
 
     &.dc-image-label--views {
-      padding-right: 18px;
-      padding-left: 36px;
-      right: 0;
-      background: linear-gradient(to left, rgba(0, 0, 0, 0.7) 0%, rgba(255, 255, 255, 0) 100%);
+      padding-inline: 36px 18px;
+      inset-inline-end: 0;
+      background: linear-gradient(var(--dc-to-start, to left), rgba(0, 0, 0, 0.7) 0%, rgba(255, 255, 255, 0) 100%);
     }
   }
 
   .dc-label-icon {
-    margin-right: 5px;
+    margin-inline-end: 5px;
   }
 
   &.dc-item--hidden {
@@ -120,7 +125,7 @@
     display: flex;
     width: fit-content;
     min-width: 50%;
-    margin-right: 15px;
+    margin-inline-end: 15px;
   }
 
   .dc-replies-avatars {
@@ -133,11 +138,11 @@
     border: 1px solid white;
 
     &:not(:first-child) {
-      margin-left: -15px;
+      margin-inline-start: -15px;
     }
 
     &:last-child {
-      margin-right: 10px;
+      margin-inline-end: 10px;
     }
   }
 
@@ -161,7 +166,8 @@
   .dc-terminal-post {
     display: flex;
     position: relative;
-    padding: 2px 0 0 10px;
+    padding: 2px 0 0;
+    padding-inline-start: 10px;
     font-size: 11px;
     color: var(--muted-more-color);
     text-align: end;
@@ -172,7 +178,7 @@
   }
 
   .dc-replies-arrow {
-    text-align: right;
+    text-align: end;
     color: #3d6d8b;
     opacity: 0;
 
@@ -180,6 +186,9 @@
       opacity: 1;
     }
 
+    [dir=rtl] & {
+      transform: scaleX(-1);
+    }
   }
 
 }
@@ -193,12 +202,12 @@
 
 // 3rd party extension support for Repost: link icon and source domain shown inside the card title link
 .dc-repost-icon {
-  margin-right: 0.4em;
+  margin-inline-end: 0.4em;
 }
 
 .dc-repost-domain {
   display: inline-block;
-  margin-left: 0.5em;
+  margin-inline-start: 0.5em;
   padding: 0 0.5em;
   font-size: 0.7em;
   font-weight: normal;
@@ -295,13 +304,13 @@
 
 .dc-card-badges {
   position: absolute;
-  left: 15px;
+  inset-inline-start: 15px;
   top: 15px;
   z-index: 1;
 }
 
 .dc-card-badge {
-  margin-right: 3px;
+  margin-inline-end: 3px;
   display: inline-block;
   padding: 3px 6px 3px 6px;
   border-radius: 4px 4px 4px 4px;
@@ -319,7 +328,7 @@
   overflow: hidden;
   overflow-x: auto;
   scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(to right, #000 90%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(var(--dc-to-end, to right), #000 90%, rgba(0, 0, 0, 0) 100%);
 
   &::-webkit-scrollbar {
     display: none;
@@ -344,14 +353,16 @@
     }
 
     100% {
-      transform: translateX(-100%);
+      transform: translateX(var(--dc-scroll-to, -100%));
     }
   }
 }
 
 .dc-card-tag {
   display: inline;
-  color: white;
+  unicode-bidi: isolate; // Tags follow the page's direction, whatever the direction of their names
+  background-color: var(--tag-bg);
+  color: var(--contrast-color, var(--tag-color));
   padding: 2px 10px 2px 10px;
 
   &:hover {
@@ -360,13 +371,13 @@
   }
 
   &:first-child {
-    border-bottom-left-radius: 6px;
-    border-top-left-radius: 6px;
+    border-end-start-radius: 6px;
+    border-start-start-radius: 6px;
   }
 
   &:last-child {
-    border-bottom-right-radius: 6px;
-    border-top-right-radius: 6px;
+    border-end-end-radius: 6px;
+    border-start-end-radius: 6px;
   }
 }
 
@@ -397,6 +408,9 @@
         display: inline;
         float: right;
 
+        [dir=rtl] & {
+          float: left;
+        }
       }
     }
 
@@ -519,8 +533,8 @@
   .dc-item--list {
     .dc-wrap-img {
       display: block;
-      border-top-left-radius: 0.5rem;
-      border-bottom-left-radius: 0.5rem;
+      border-start-start-radius: 0.5rem;
+      border-end-start-radius: 0.5rem;
       position: relative;
     }
 
@@ -538,7 +552,7 @@
       display: block;
       width: calc(~'100% - 30px');
       font-size: 12px;
-      -webkit-mask-image: linear-gradient(to right, #000 90%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-image: linear-gradient(var(--dc-to-end, to right), #000 90%, rgba(0, 0, 0, 0) 100%);
 
       &.dc-overflowing {
         &:hover {
@@ -556,7 +570,7 @@
       }
 
       100% {
-        transform: translateX(-100%);
+        transform: translateX(var(--dc-scroll-to, -100%));
       }
     }
 
@@ -615,7 +629,7 @@
     .DiscussionListItem-replyCount {
       color: var(--heading-color);
       font-weight: bold;
-      margin-right: 0;
+      margin-inline-end: 0;
       cursor: pointer;
       flex-shrink: 0;
       align-self: self-start;
@@ -627,7 +641,7 @@
       &:before {
         font: var(--fa-font-solid); // This replaces old Font Awesome .fas()
         content: "\f075";
-        padding-right: 6px;
+        padding-inline-end: 6px;
       }
     }
   }
@@ -639,8 +653,8 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-gap: 0;
   gap: 0;
-  border-top-left-radius: 0.5rem;
-  border-bottom-left-radius: 0.5rem;
+  border-start-start-radius: 0.5rem;
+  border-end-start-radius: 0.5rem;
 }
 
 .dc-flex-box {

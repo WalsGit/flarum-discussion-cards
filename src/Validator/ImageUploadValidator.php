@@ -94,7 +94,6 @@ class ImageUploadValidator extends AbstractValidator
         if ($metaUri && is_file($metaUri) && function_exists('finfo_file')) {
             $finfo = finfo_open(FILEINFO_MIME_TYPE);
             $detected = finfo_file($finfo, $metaUri);
-            finfo_close($finfo);
 
             if ($detected && in_array($detected, $allowed, true)) {
                 $isAllowed = true;

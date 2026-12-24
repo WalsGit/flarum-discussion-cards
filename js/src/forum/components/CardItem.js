@@ -20,6 +20,9 @@ export default class CardItem extends BaseItem {
         key={discussion.id()}
         data-id={discussion.id()}
         className={this.getItemClasses("dc-item dc-item--card")}
+        role="article"
+        aria-setsize="-1"
+        aria-posinset={this.attrs.position}
       >
         {DiscussionControls.controls(discussion, this).toArray().length
           ? m(
@@ -29,6 +32,9 @@ export default class CardItem extends BaseItem {
                 className: "DiscussionListItem-controls",
                 buttonClassName:
                   "Button Button--icon Button--flat Slidable-underneath Slidable-underneath--right",
+                accessibleToggleLabel: app.translator.trans(
+                  "core.forum.discussion_controls.toggle_dropdown_accessible_label"
+                ),
               },
               DiscussionControls.controls(discussion, this).toArray()
             )
