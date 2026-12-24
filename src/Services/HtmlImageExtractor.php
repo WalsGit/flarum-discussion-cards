@@ -27,8 +27,8 @@ class HtmlImageExtractor
 
         $candidates = [];
 
-        // A — <img> or url(...)
-        $patternImg = '/<img(?![^>]*class=["\']emoji["\'])[^>]*?src=["\']([^"\']+)["\'][^>]*>|url\(([^)]+)\)/i';
+        // A — <img> or url(...), except decorative images: emojis, tag/group icons in mentions, favicon of internal links
+        $patternImg = '/<img(?![^>]*\sclass=["\'](?:[^"\']*\s)?(?:emoji|IconImage|UrlLink-favicon)[\s"\'])[^>]*?src=["\']([^"\']+)["\'][^>]*>|url\(([^)]+)\)/i';
         if (preg_match_all($patternImg, $html, $matches, PREG_OFFSET_CAPTURE)) {
             foreach ($matches as $match) {
                 foreach ($match as $sub) {

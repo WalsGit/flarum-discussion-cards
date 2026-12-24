@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+### Fixed
+- Backend: tag and group icons in mentions (Flarum 2.1 image icons) and the favicon shown next to internal links are no longer used as card images.
+
 ## [2.1.0] - 2026-11-03
 ### Security
 - Backend: remote card images are now also validated for IPv6 NAT64 addresses (the embedded IPv4 address must be public), and redirects are re-validated.
