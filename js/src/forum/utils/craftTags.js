@@ -1,4 +1,5 @@
 import Link from "flarum/common/components/Link";
+import textContrastClass from "flarum/common/helpers/textContrastClass";
 import sortTags from "ext:flarum/tags/common/utils/sortTags";
 
 export default function craftTags(tags) {
@@ -7,7 +8,7 @@ export default function craftTags(tags) {
       sortTags(tags).map(function (tag) {
         return [
           <Link
-            className="dc-card-tag"
+            className={"dc-card-tag " + textContrastClass(tag.color())}
             style={{ backgroundColor: tag.color() }}
             href={app.route("tag", { tags: tag.slug() })}
           >

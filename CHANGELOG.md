@@ -3,6 +3,7 @@
 ## [Unreleased]
 ### Fixed
 - Backend: tag and group icons in mentions (Flarum 2.1 image icons) and the favicon shown next to internal links are no longer used as card images.
+- Forum: the text of the tags on cards is now dark or light depending on the tag's color, and tags without a color are readable.
 
 ## [2.1.0] - 2026-11-03
 ### Security
