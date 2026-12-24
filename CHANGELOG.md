@@ -10,6 +10,7 @@
 - Forum: primary cards no longer turn into list items when a discussion is added to the list in real time (`flarum/realtime`).
 - Forum: badge tooltips on cards show the full label when an extension provides it as plain text, instead of its first letter only.
 - Forum: better screen reader support for cards: the list, its items and the badges have the same roles as in Flarum's default list, the menu button has a specific label, and the replies count is no longer always announced as unread.
+- Backend: removed a call to `finfo_close()`, deprecated in PHP 8.5, when an image is uploaded.
 
 ## [2.1.0] - 2026-11-03
 ### Security
