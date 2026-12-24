@@ -8,6 +8,8 @@
 - Backend: tag and group icons in mentions (Flarum 2.1 image icons) and the favicon shown next to internal links are no longer used as card images.
 - Forum: the text of the tags on cards is now dark or light depending on the tag's color, and tags without a color are readable.
 - Forum: primary cards no longer turn into list items when a discussion is added to the list in real time (`flarum/realtime`).
+- Forum: badge tooltips on cards show the full label when an extension provides it as plain text, instead of its first letter only.
+- Forum: better screen reader support for cards: the list, its items and the badges have the same roles as in Flarum's default list, the menu button has a specific label, and the replies count is no longer always announced as unread.
 
 ## [2.1.0] - 2026-11-03
 ### Security

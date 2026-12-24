@@ -55,8 +55,9 @@ app.initializers.add(
       }
       const state = this.attrs.state;
       const params = state.getParams();
+      const isLoading = state.isInitialLoading() || state.isLoadingNext();
       let loading;
-      if (state.isInitialLoading() || state.isLoadingNext()) {
+      if (isLoading) {
         loading = <LoadingIndicator />;
       } else if (state.hasNext()) {
         loading = Button.component(
@@ -134,6 +135,8 @@ app.initializers.add(
             {/* Card Items (primary card) */}
             <div
               class="DiscussionList-discussions dc-primary-cards"
+              role={primaryCards > 0 ? "feed" : undefined}
+              aria-busy={primaryCards > 0 ? String(isLoading) : undefined}
               style={{
                 "--dc-desktop-card-width": cardWidthVar(
                   settings.desktopCardWidth
@@ -143,28 +146,48 @@ app.initializers.add(
                 ),
               }}
             >
-              {discussions
-                .slice(0, primaryCards)
-                .map((discussion) =>
-                  m(CardItem, { key: discussion.id(), discussion })
-                )}
+              {discussions.slice(0, primaryCards).map((discussion, idx) =>
+                m(CardItem, {
+                  key: discussion.id(),
+                  discussion,
+                  position: idx + 1,
+                })
+              )}
             </div>
 
             {/* List Items */}
-            <div class="DiscussionList-discussions">
+            <div
+              class="DiscussionList-discussions"
+              role="feed"
+              aria-busy={String(isLoading)}
+            >
               {discussions.slice(primaryCards).map((discussion, idx) => {
                 // Only if useListCards === 1 && (idx < listCardsCount OR listCardsCount = 0)
                 const showCard =
                   useListCards &&
                   (listCardsCount === 0 || idx < listCardsCount);
 
-                return showCard
-                  ? m(ListItem, { key: discussion.id(), discussion })
-                  : m(DiscussionListItem, {
-                      key: discussion.id(),
-                      discussion,
-                      params: app.search?.state?.params() ?? {},
-                    });
+                const position = primaryCards + idx + 1;
+
+                return showCard ? (
+                  <ListItem
+                    key={discussion.id()}
+                    discussion={discussion}
+                    position={position}
+                  />
+                ) : (
+                  <div
+                    key={discussion.id()}
+                    role="article"
+                    aria-setsize="-1"
+                    aria-posinset={position}
+                  >
+                    <DiscussionListItem
+                      discussion={discussion}
+                      params={app.search?.state?.params() ?? {}}
+                    />
+                  </div>
+                );
               })}
             </div>
             <div className="DiscussionList-loadMore">{loading}</div>

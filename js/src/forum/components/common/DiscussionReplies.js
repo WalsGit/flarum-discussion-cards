@@ -61,12 +61,7 @@ export default class DiscussionReplies extends Component {
       return (
         <div className="DiscussionListItem-replyCount">
           <span aria-hidden="true">{abbreviateNumber(postCount)}</span>
-          <span className="visually-hidden">
-            {app.translator.trans(
-              "core.forum.discussion_list.unread_replies_a11y_label",
-              { count: postCount }
-            )}
-          </span>
+          <span className="visually-hidden">{replyText}</span>
         </div>
       );
     }
@@ -76,7 +71,8 @@ export default class DiscussionReplies extends Component {
       return (
         <div className="dc-image-label dc-image-label--replies">
           <Icon name="fa-solid fa-comment" className="dc-label-icon" />
-          {postCount}
+          <span aria-hidden="true">{postCount}</span>
+          <span className="visually-hidden">{replyText}</span>
         </div>
       );
     }
