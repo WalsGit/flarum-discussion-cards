@@ -3,6 +3,7 @@
 ## [Unreleased]
 ### Changed
 - Forum: the "Number of list cards" setting now applies to the whole discussion list. Before, the count started again on each page loaded with "Load more" (e.g. with 5: 5 list cards, then regular items, then 5 list cards again); now only the first ones of the list are shown as cards, and all the following discussions as regular items.
+- Forum/Admin: cards and settings are now mirrored for right-to-left languages.
 
 ### Fixed
 - Backend: tag and group icons in mentions (Flarum 2.1 image icons) and the favicon shown next to internal links are no longer used as card images.
